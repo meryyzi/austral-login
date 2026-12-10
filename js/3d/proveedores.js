@@ -3,8 +3,8 @@
    La bolichera llega al cardumen, cala la red de cerco con
    la panga, cierra el cerco y pone rumbo a planta.
    ========================================================= */
-import { crearMundo, THREE, TAU, clamp, suave, Estela, texturaEspuma, texturaHumo, bandada, crearTerreno, fbm } from './base.js';
-import { crearBolichera, crearPanga, COLOR } from './barco.js';
+import { crearMundo, THREE, TAU, clamp, suave, Estela, texturaEspuma, texturaHumo, bandada, crearTerreno, fbm } from './base.js?v=3';
+import { crearBolichera, crearPanga, COLOR } from './barco.js?v=3';
 
 const mundo = crearMundo(document.getElementById('mundo'), {
   elevacion: 27, azimut: 162, exposicion: 0.5, luz: 3.4,

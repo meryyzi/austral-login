@@ -4,8 +4,8 @@
    almacenes, muelle y chata; la bolichera llega a descargar,
    salen los camiones y los montacargas mueven los sacos.
    ========================================================= */
-import { crearMundo, THREE, TAU, clamp, suave, Estela, texturaEspuma, texturaHumo, bandada, crearTerreno, fbm, mat, sombras, fusionar } from './base.js';
-import { crearBolichera, crearPanga, COLOR } from './barco.js';
+import { crearMundo, THREE, TAU, clamp, suave, Estela, texturaEspuma, texturaHumo, bandada, crearTerreno, fbm, mat, sombras, fusionar } from './base.js?v=3';
+import { crearBolichera, crearPanga, COLOR } from './barco.js?v=3';
 
 const mundo = crearMundo(document.getElementById('mundo'), {
   elevacion: 34, azimut: 146, exposicion: 0.52, luz: 3.4,

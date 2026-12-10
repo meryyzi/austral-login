@@ -454,10 +454,10 @@ export function crearMundo(canvas, op = {}) {
           camara.position.copy(b.pos).addScaledVector(derecha, pt.x * d * 0.045).addScaledVector(arriba, -pt.y * d * 0.03);
           camara.lookAt(b.obj);
         }
-        if (cuadros % 3 === 0) renderer.shadowMap.needsUpdate = true;
-        renderer.render(escena, camara);
         // calidad adaptable: si el equipo no llega a ~50 cuadros por segundo, baja la resolución
-        // (solo con la pestaña visible: en segundo plano el navegador frena la animación a propósito)
+        // (solo con la pestaña visible: en segundo plano el navegador frena la animación a propósito).
+        // Se ajusta ANTES de dibujar: cambiar el tamaño vacía el lienzo, y si se hiciera después
+        // del dibujo se vería un cuadro en blanco (el destello).
         media += (dtr * 1000 - media) * 0.06;
         if (document.visibilityState !== 'visible' || dtr > 0.09) cuadros = 0;
         if (++cuadros > 45 && media > 20 && pr > 0.55) {
@@ -465,11 +465,17 @@ export function crearMundo(canvas, op = {}) {
           renderer.setPixelRatio(pr);
           mundo.medir();
           cuadros = 0;
+          media = 16;                                             // vuelve a medir con la nueva resolución
         }
+        if (pendiente) { mundo.medir(); pendiente = false; }    // cambio de tamaño de la ventana, también antes de dibujar
+        if (cuadros % 3 === 0) renderer.shadowMap.needsUpdate = true;
+        renderer.render(escena, camara);
       };
       requestAnimationFrame(cuadro);
     }
   };
-  window.addEventListener('resize', () => mundo.medir());
+  // el cambio de tamaño se aplica en el siguiente cuadro, justo antes de dibujar, para no dejar el lienzo vacío
+  let pendiente = false;
+  window.addEventListener('resize', () => { pendiente = true; });
   return mundo;
 }

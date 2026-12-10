@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/austral-login.css?v=10">
+  <link rel="stylesheet" href="css/austral-login.css?v=11">
 </head>
 <body class="portal portal--almacenes">
 
@@ -126,7 +126,7 @@
   <script type="module">
     // si el navegador no puede con el 3D, vuelve a la escena clásica
     if (window.Austral.escenaModo === '3d') {
-      import('./js/3d/almacenes.js?v=2').catch(function (e) { console.warn('Escena 3D no disponible; se usa la clásica.', e); window.Austral.cargarEscena2D(); });
+      import('./js/3d/almacenes.js?v=3').catch(function (e) { console.warn('Escena 3D no disponible; se usa la clásica.', e); window.Austral.cargarEscena2D(); });
     }
   </script>
   <script src="js/ui.js?v=8"></script>

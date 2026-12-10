@@ -70,7 +70,7 @@ body {
 #escena { z-index: 1; }
 
 /* escena 3D (Three.js); si no hay WebGL se vuelve a la escena 2D */
-#mundo { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; background: #7f9fb4; }
+#mundo { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; background: #33586f; }   /* tono medio de la escena, por si un cuadro quedara vacío */
 .modo-3d #mundo { display: block; }
 .modo-3d #agua, .modo-3d #escena { display: none; }
 .modo-3d .panorama__lienzo { transform: none !important; }   /* en 3D se mueve la cámara, no el lienzo */

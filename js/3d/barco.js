@@ -2,7 +2,7 @@
    Austral · Embarcaciones en 3D: bolichera (cerquera) y panga
    Ejes locales: +X proa, +Y arriba, +Z estribor. Metros.
    ========================================================= */
-import { THREE, mat, sombras, ruido, texturaEspuma, fusionar } from './base.js';
+import { THREE, mat, sombras, ruido, texturaEspuma, fusionar } from './base.js?v=3';
 
 export const COLOR = {
   casco: 0x14264d,      // azul marino
