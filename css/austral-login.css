@@ -1,0 +1,406 @@
+/* =========================================================
+   Austral Group · Plataforma corporativa — estilos de login
+   Compartido por: proveedores.html y almacenes.html
+   Colores y tipografías del kit de marca Austral.
+   ========================================================= */
+
+:root {
+  /* Kit de marca */
+  --au-navy: #023F84;
+  --au-red: #E41B12;
+  --au-blue-mid: #4F84B9;
+  --au-btn: #043F80;
+  --au-web-navy: #11306F;
+  --au-deep: #002F6B;
+  --au-ink: #000F2D;
+  --au-ice: #E3F1FF;
+  --au-mist: #DAE3F6;
+  --au-steel: #C0CEE5;
+  --au-font-title: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --au-font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Interfaz */
+  --boton: #1F5FAF;              /* azul de marca aclarado para destacar sobre el fondo oscuro */
+  --boton-hover: #2A6CBF;
+  --acento: #9DBEE6;             /* tinte de --au-blue-mid para texto destacado */
+  --texto: #F3F7FB;
+  --texto-2: rgba(226, 236, 248, .78);
+  --texto-3: rgba(192, 206, 229, .62);
+  --vidrio: rgba(0, 24, 56, .5);
+  --borde: rgba(192, 206, 229, .18);
+  --radio: 18px;
+  --pad-x: clamp(20px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--au-font-body);
+  color: var(--texto);
+  background: var(--au-deep);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- Escena de fondo ---------- */
+/* contenedor que se inclina suavemente siguiendo al mouse (escena clásica) */
+.panorama {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--au-deep);
+}
+.panorama__lienzo {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+#agua, #escena {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#agua { z-index: 0; background: linear-gradient(160deg, #0b4a7c, var(--au-deep) 60%, var(--au-ink)); }
+#escena { z-index: 1; }
+
+/* escena 3D (Three.js); si no hay WebGL se vuelve a la escena 2D */
+#mundo { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; background: #7f9fb4; }
+.modo-3d #mundo { display: block; }
+.modo-3d #agua, .modo-3d #escena { display: none; }
+.modo-3d .panorama__lienzo { transform: none !important; }   /* en 3D se mueve la cámara, no el lienzo */
+
+/* resplandor cálido del sol (lo coloca comun.js donde el sol se refleja en el agua) */
+.resplandor {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at var(--sol-x, 85%) var(--sol-y, 15%), rgba(255, 236, 200, .22) 0, rgba(255, 220, 170, .08) 18%, rgba(255, 220, 170, 0) 45%);
+}
+
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 15, 45, .72) 0%, rgba(0, 15, 45, .34) 28%, rgba(0, 15, 45, 0) 50%),
+    linear-gradient(180deg, rgba(0, 15, 45, .55) 0%, rgba(0, 15, 45, 0) 15%, rgba(0, 15, 45, 0) 68%, rgba(0, 15, 45, .62) 100%);
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px var(--pad-x);
+}
+.marca { display: block; line-height: 0; }
+.marca img { height: 38px; width: auto; display: block; }
+
+.portales { display: flex; gap: 28px; }
+.portales a {
+  position: relative;
+  padding: 6px 0;
+  color: var(--texto-2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .2s;
+}
+.portales a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.portales a:hover { color: #fff; }
+.portales a[aria-current="page"] { color: #fff; }
+.portales a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Distribución ---------- */
+.layout {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 40px;
+  padding: 108px var(--pad-x) 84px;
+  align-items: center;
+}
+
+/* ---------- Bloque de texto ---------- */
+.hero { align-self: end; max-width: 540px; animation: subir .9s .1s cubic-bezier(.2, .8, .2, 1) both; }
+
+.antetitulo {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--au-steel);
+}
+
+.hero h1 {
+  font-family: var(--au-font-title);
+  font-size: clamp(34px, 4.1vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -.02em;
+  margin: 14px 0 16px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.acento { color: var(--acento); }
+.hero p { font-size: 16px; line-height: 1.6; color: var(--texto-2); max-width: 450px; margin: 0; }
+
+/* ---------- Tarjeta de acceso ---------- */
+.tarjeta {
+  position: relative;
+  width: 100%;
+  padding: 32px 30px 28px;
+  border-radius: var(--radio);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)), var(--vidrio);
+  border: 1px solid var(--borde);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 80px rgba(0, 10, 30, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: subir .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.tarjeta__cabecera { margin-bottom: 26px; }
+.tarjeta h2 { font-family: var(--au-font-title); margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.tarjeta__cabecera p { margin: 6px 0 0; font-size: 14px; color: var(--texto-2); }
+
+/* Campos */
+.campo { margin-bottom: 16px; }
+.campo > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-2);
+  margin-bottom: 7px;
+}
+.control { position: relative; display: flex; align-items: center; }
+.control .icono {
+  position: absolute;
+  left: 14px;
+  width: 18px; height: 18px;
+  color: var(--texto-3);
+  pointer-events: none;
+  transition: color .2s;
+}
+.control input {
+  width: 100%;
+  height: 48px;
+  padding: 0 46px 0 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 206, 229, .22);
+  background: rgba(0, 15, 45, .4);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.control input::placeholder { color: var(--texto-3); }
+.control input:focus {
+  outline: none;
+  border-color: var(--au-blue-mid);
+  box-shadow: 0 0 0 3px rgba(79, 132, 185, .35);
+  background: rgba(0, 15, 45, .55);
+}
+.control:focus-within .icono { color: var(--acento); }
+
+.ojo {
+  position: absolute;
+  right: 6px;
+  width: 36px; height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-3);
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+.ojo:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.ojo:focus-visible { outline: 2px solid var(--au-blue-mid); outline-offset: 1px; }
+.ojo svg { width: 18px; height: 18px; }
+.ojo .ojo__cerrado { display: none; }
+.ojo.activo .ojo__abierto { display: none; }
+.ojo.activo .ojo__cerrado { display: block; }
+
+.campo__error { display: block; font-size: 12.5px; color: #ffb4ad; margin-top: 6px; }
+.campo__error:empty { display: none; }
+.campo.tiene-error input { border-color: #ff8a80; }
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 24px;
+  font-size: 13.5px;
+}
+.check { display: flex; gap: 8px; align-items: center; color: var(--texto-2); cursor: pointer; }
+.check input { accent-color: var(--boton); width: 16px; height: 16px; margin: 0; }
+.enlace { color: var(--acento); text-decoration: none; font-weight: 500; }
+.enlace:hover { color: #fff; text-decoration: underline; }
+
+.boton {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--boton);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: .01em;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(2, 63, 132, .35);
+  transition: background .2s, box-shadow .2s, transform .15s;
+  overflow: hidden;
+}
+.boton:hover { background: var(--boton-hover); box-shadow: 0 10px 26px rgba(2, 63, 132, .45); }
+.boton:active { transform: translateY(1px); }
+.boton:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.boton.cargando span { opacity: 0; }
+.boton.cargando::after {
+  content: "";
+  position: absolute;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  animation: girar .8s linear infinite;
+}
+
+.aviso {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgba(79, 132, 185, .16);
+  border: 1px solid rgba(79, 132, 185, .4);
+  color: var(--texto);
+}
+.aviso[hidden] { display: none; }
+
+.ayuda {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(192, 206, 229, .14);
+  font-size: 13px;
+  color: var(--texto-3);
+  line-height: 1.65;
+  text-align: center;
+}
+.ayuda a { color: var(--texto); font-weight: 500; text-decoration: none; }
+.ayuda a:hover { text-decoration: underline; }
+
+/* ---------- Pie ---------- */
+.pie {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--pad-x) 24px;
+  pointer-events: none;
+}
+
+.legal { font-size: 12.5px; color: var(--texto-3); text-align: right; margin: 0; }
+
+/* selector de escena: clásica o 3D */
+.vista {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--vidrio);
+  border: 1px solid var(--borde);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.vista__titulo { font-size: 12px; color: var(--texto-3); padding: 0 6px 0 10px; }
+.vista button {
+  font: 600 12.5px/1 var(--au-font-body);
+  color: var(--texto-2);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s, color .2s;
+}
+.vista button svg { width: 15px; height: 15px; }
+.vista button:hover { color: #fff; }
+.vista button[aria-pressed="true"] { background: var(--boton); color: #fff; }
+.vista button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* ---------- Animaciones ---------- */
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Adaptable ---------- */
+@media (max-height: 780px) and (min-width: 961px) {
+  .layout { padding-top: 86px; padding-bottom: 64px; }
+  .hero { margin-bottom: 40px; }
+  .hero p:not(.antetitulo) { display: none; }
+  .tarjeta { padding: 26px 26px 22px; }
+  .tarjeta__cabecera { margin-bottom: 18px; }
+  .campo { margin-bottom: 12px; }
+  .control input { height: 45px; }
+  .fila { margin-bottom: 18px; }
+  .ayuda { margin-top: 16px; padding-top: 14px; }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    min-height: 100svh;
+    align-content: start;
+    gap: 14px;
+    padding: max(96px, 36svh) 18px 28px;
+  }
+  .hero { align-self: auto; max-width: 460px; width: 100%; justify-self: center; }
+  .hero h1, .hero p:not(.antetitulo) { display: none; }
+  .tarjeta { max-width: 460px; justify-self: center; padding: 26px 22px 22px; }
+  .pie { position: relative; flex-direction: column; justify-content: center; padding: 0 18px 22px; }
+  .legal { text-align: center; }
+  .marca img { height: 30px; }
+  .portales { gap: 18px; }
+  .portales a { font-size: 13px; }
+  .velo {
+    background: linear-gradient(180deg, rgba(0, 15, 45, .45), rgba(0, 15, 45, .05) 30%, rgba(0, 15, 45, .35) 55%, rgba(0, 15, 45, .75));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
